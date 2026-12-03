@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Task Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>AI Task Agent</h1>
+        <p>Linux & DevOps task guidance assistant</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Start a Task</h2>
+            <label for="goal">Task goal</label>
+            <input id="goal" type="text"
+                   placeholder="Example: Create a Linux user">
+            <button id="startBtn">Start Task</button>
+            <p id="taskStatus">No active task</p>
+        </section>
+
+        <section class="card">
+            <h2>Command Terminal</h2>
+            <label for="command">Enter command</label>
+            <input id="command" type="text"
+                   placeholder="Example: whoami">
+            <button id="executeBtn" disabled>Execute Command</button>
+            <button id="finishBtn" class="secondary" disabled>
+                Finish Task
+            </button>
+            <pre id="terminalOutput">Command output will appear here.</pre>
+        </section>
+
+        <section class="card">
+            <h2>AI Observation & Guidance</h2>
+            <pre id="guidance">Start a task to receive AI guidance.</pre>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
