@@ -36,5 +36,5 @@ jobs:
           context: .
           push: true
           tags: |
-            551262695363.dkr.ecr.ap-south-1.amazonaws.com/ai-agent:latest
-            551262695363.dkr.ecr.ap-south-1.amazonaws.com/ai-agent:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:latest
+            ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
