@@ -8,7 +8,7 @@ load_dotenv()
 
 GEMINI_MODEL = os.getenv(
     "GEMINI_MODEL",
-    "gemini-2.5-flash"
+    "gemini-3.5-flash-lite"
 )
 
 AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
