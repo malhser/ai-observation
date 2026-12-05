@@ -1,19 +1,24 @@
 
 from google import genai
-from config import GEMINI_API_KEY, GEMINI_MODEL
+from config import GEMINI_MODEL, get_gemini_api_key
 
 
 class AIEngine:
 
     def __init__(self):
-        if not GEMINI_API_KEY:
+
+        api_key = get_gemini_api_key()
+
+        if not api_key:
             raise ValueError(
-                "GEMINI_API_KEY is missing. Check your .env file."
+                "Gemini API key is unavailable."
             )
 
         self.client = genai.Client(
-            api_key=GEMINI_API_KEY
+            api_key=api_key
         )
+
+        print("Gemini AI initialized successfully.")
 
     def analyze_step(
         self,
@@ -80,6 +85,7 @@ is completed or another step is required.
 """
 
         try:
+
             response = self.client.models.generate_content(
                 model=GEMINI_MODEL,
                 contents=prompt
@@ -88,5 +94,6 @@ is completed or another step is required.
             return response.text or "AI returned an empty response."
 
         except Exception as error:
+
             return f"AI API error: {error}"
 
