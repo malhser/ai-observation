@@ -37,5 +37,6 @@ jobs:
           push: true
           tags: |
             tags: |
-                ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:latest
-                ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+                tags: |
+                  551262695363.dkr.ecr.us-east-1.amazonaws.com/ai-agent:latest
+                  551262695363.dkr.ecr.us-east-1.amazonaws.com/ai-agent:${{ github.sha }}
