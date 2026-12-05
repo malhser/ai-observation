@@ -9,6 +9,12 @@ from app.task_manager import (
 )
 
 app = Flask(__name__)
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({
+        "status": "healthy",
+        "service": "ai-task-guide-agent"
+    }), 200
 
 active_goal = None
 ai_engine = None
