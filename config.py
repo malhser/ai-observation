@@ -1,3 +1,4 @@
+
 import json
 import os
 import boto3
@@ -10,10 +11,7 @@ GEMINI_MODEL = os.getenv(
     "gemini-2.5-flash"
 )
 
-AWS_REGION = os.getenv(
-    "AWS_REGION",
-    "us-east-1"
-)
+AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
 
 SECRET_NAME = os.getenv(
     "GEMINI_SECRET_NAME",
@@ -23,13 +21,13 @@ SECRET_NAME = os.getenv(
 
 def get_gemini_api_key():
 
-    # Local development: use .env if explicitly configured
+    # Local development
     local_key = os.getenv("GEMINI_API_KEY")
 
     if local_key:
-        return local_key
+        return local_key.strip()
 
-    # Production: retrieve key through EKS Pod Identity
+    # Production: AWS Secrets Manager through EKS Pod Identity
     try:
         client = boto3.client(
             "secretsmanager",
@@ -43,15 +41,23 @@ def get_gemini_api_key():
         secret = response.get("SecretString")
 
         if not secret:
-            raise ValueError(
-                "Gemini secret is empty or unavailable."
-            )
-            try:
-                secret_data = json.loads(secret)
-                return secret_data["GEMINI_API_KEY"]
-            except (json.JSONDecodeError, KeyError, TypeError):
-                return secret
+            raise ValueError("Gemini secret is empty or unavailable.")
 
+        try:
+            secret_data = json.loads(secret)
+
+            if isinstance(secret_data, dict):
+                api_key = secret_data.get("GEMINI_API_KEY")
+            else:
+                api_key = secret
+
+        except json.JSONDecodeError:
+            api_key = secret
+
+        if not api_key or not api_key.strip():
+            raise ValueError("GEMINI_API_KEY is missing in the secret.")
+
+        return api_key.strip()
 
     except Exception as error:
         raise RuntimeError(
