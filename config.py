@@ -1,4 +1,4 @@
-
+import json
 import os
 import boto3
 from dotenv import load_dotenv
@@ -46,8 +46,12 @@ def get_gemini_api_key():
             raise ValueError(
                 "Gemini secret is empty or unavailable."
             )
+            try:
+                secret_data = json.loads(secret)
+                return secret_data["GEMINI_API_KEY"]
+            except (json.JSONDecodeError, KeyError, TypeError):
+                return secret
 
-        return secret
 
     except Exception as error:
         raise RuntimeError(
