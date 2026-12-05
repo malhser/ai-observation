@@ -24,7 +24,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          aws-region: us-east-1
 
       - name: Login to Amazon ECR
         id: login-ecr
@@ -36,7 +36,5 @@ jobs:
           context: .
           push: true
           tags: |
-            tags: |
-                tags: |
-                  551262695363.dkr.ecr.us-east-1.amazonaws.com/ai-agent:latest
-                  551262695363.dkr.ecr.us-east-1.amazonaws.com/ai-agent:${{ github.sha }}
+            551262695363.dkr.ecr.us-east-1.amazonaws.com/ai-agent:latest
+            551262695363.dkr.ecr.us-east-1.amazonaws.com/ai-agent:${{ github.sha }}
